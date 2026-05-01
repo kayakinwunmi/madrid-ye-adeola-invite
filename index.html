@@ -1,0 +1,570 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Madrid, Ye, & A Very Good Idea</title>
+  <style>
+    :root {
+      --bg: #090909;
+      --panel: rgba(255,255,255,0.06);
+      --panel-strong: rgba(255,255,255,0.1);
+      --text: #f5f0e8;
+      --muted: #c8c0b5;
+      --gold: #d8b36a;
+      --rose: #d98c8c;
+      --line: rgba(255,255,255,0.12);
+      --shadow: 0 24px 60px rgba(0,0,0,0.45);
+      --radius: 22px;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      color: var(--text);
+      background:
+        radial-gradient(circle at top left, rgba(216,179,106,0.15), transparent 30%),
+        radial-gradient(circle at top right, rgba(217,140,140,0.12), transparent 22%),
+        linear-gradient(180deg, #0a0a0a 0%, #111 35%, #090909 100%);
+      line-height: 1.5;
+    }
+
+    .grain::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      opacity: 0.06;
+      background-image:
+        linear-gradient(rgba(255,255,255,0.08) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,0.06) 1px, transparent 1px);
+      background-size: 3px 3px, 3px 3px;
+      mix-blend-mode: soft-light;
+    }
+
+    .wrap {
+      width: min(1180px, calc(100% - 32px));
+      margin: 0 auto;
+    }
+
+    .hero {
+      min-height: 100vh;
+      display: grid;
+      align-items: center;
+      padding: 40px 0 60px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 28px;
+      align-items: stretch;
+    }
+
+    .hero-copy, .hero-card, .card, .video-card {
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      background: var(--panel);
+      border: 1px solid var(--line);
+      box-shadow: var(--shadow);
+      border-radius: var(--radius);
+    }
+
+    .hero-copy {
+      padding: 34px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      gap: 8px;
+      align-items: center;
+      padding: 8px 14px;
+      border-radius: 999px;
+      background: rgba(216,179,106,0.12);
+      color: var(--gold);
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    h1 {
+      font-size: clamp(44px, 7vw, 88px);
+      line-height: 0.94;
+      margin: 18px 0 18px;
+      letter-spacing: -0.05em;
+    }
+
+    .accent {
+      color: var(--gold);
+      font-style: italic;
+    }
+
+    .lead {
+      font-size: clamp(18px, 2vw, 22px);
+      color: var(--muted);
+      max-width: 46ch;
+      margin-bottom: 28px;
+    }
+
+    .cta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 14px 18px;
+      border-radius: 999px;
+      text-decoration: none;
+      font-weight: 700;
+      transition: transform 180ms ease, background 180ms ease, border-color 180ms ease;
+      border: 1px solid transparent;
+    }
+
+    .btn:hover { transform: translateY(-2px); }
+    .btn-primary { background: linear-gradient(135deg, var(--gold), #f0d39b); color: #131313; }
+    .btn-secondary { background: rgba(255,255,255,0.06); color: var(--text); border-color: var(--line); }
+
+    .soft-note {
+      color: #b9b0a4;
+      font-size: 14px;
+      max-width: 46ch;
+    }
+
+    .hero-card {
+      padding: 24px;
+      display: grid;
+      gap: 16px;
+      align-content: start;
+    }
+
+    .stat {
+      padding: 18px;
+      border-radius: 18px;
+      background: rgba(255,255,255,0.04);
+      border: 1px solid rgba(255,255,255,0.08);
+    }
+
+    .stat-label {
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      font-size: 11px;
+      margin-bottom: 6px;
+    }
+
+    .stat-value {
+      font-size: 24px;
+      font-weight: 800;
+      line-height: 1.15;
+    }
+
+    .section {
+      padding: 34px 0 18px;
+    }
+
+    .section h2 {
+      font-size: clamp(28px, 4vw, 46px);
+      line-height: 1;
+      margin: 0 0 12px;
+      letter-spacing: -0.04em;
+    }
+
+    .section p.section-intro {
+      color: var(--muted);
+      max-width: 68ch;
+      margin: 0 0 22px;
+      font-size: 17px;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(12, 1fr);
+      gap: 18px;
+    }
+
+    .card {
+      padding: 24px;
+    }
+
+    .span-4 { grid-column: span 4; }
+    .span-5 { grid-column: span 5; }
+    .span-6 { grid-column: span 6; }
+    .span-7 { grid-column: span 7; }
+    .span-8 { grid-column: span 8; }
+    .span-12 { grid-column: span 12; }
+
+    .kicker {
+      color: var(--gold);
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      font-size: 12px;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+
+    .card h3 {
+      margin: 0 0 10px;
+      font-size: 24px;
+      line-height: 1.1;
+    }
+
+    .meta-list {
+      display: grid;
+      gap: 12px;
+      margin: 16px 0 0;
+    }
+
+    .meta-item {
+      display: grid;
+      gap: 4px;
+      padding-top: 12px;
+      border-top: 1px solid rgba(255,255,255,0.08);
+    }
+
+    .meta-item:first-child { border-top: 0; padding-top: 0; }
+
+    .meta-label {
+      color: var(--muted);
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+    }
+
+    .meta-value {
+      font-size: 16px;
+      font-weight: 600;
+    }
+
+    ul.pretty {
+      margin: 14px 0 0;
+      padding-left: 18px;
+      color: var(--muted);
+    }
+
+    ul.pretty li { margin: 10px 0; }
+
+    .video-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 18px;
+    }
+
+    .video-card {
+      overflow: hidden;
+    }
+
+    .video-frame {
+      aspect-ratio: 16 / 9;
+      width: 100%;
+      border: 0;
+      display: block;
+      background: #000;
+    }
+
+    .video-copy {
+      padding: 18px;
+    }
+
+    .video-copy h4 {
+      margin: 0 0 8px;
+      font-size: 20px;
+    }
+
+    .video-copy p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 15px;
+    }
+
+    .footer-note {
+      margin: 38px 0 46px;
+      padding: 20px 22px;
+      border-radius: 18px;
+      background: rgba(217,140,140,0.1);
+      border: 1px solid rgba(217,140,140,0.18);
+      color: #e6d7d1;
+    }
+
+    .tiny {
+      color: #a79f94;
+      font-size: 13px;
+      margin-top: 12px;
+    }
+
+    @media (max-width: 980px) {
+      .hero-grid, .video-grid { grid-template-columns: 1fr; }
+      .span-4, .span-5, .span-6, .span-7, .span-8 { grid-column: span 12; }
+      .hero { min-height: auto; }
+      h1 { max-width: 10ch; }
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+      .floaty {
+        animation: floaty 7s ease-in-out infinite;
+      }
+      @keyframes floaty {
+        0%,100% { transform: translateY(0px); }
+        50% { transform: translateY(-6px); }
+      }
+    }
+  </style>
+</head>
+<body class="grain">
+  <main>
+    <section class="hero">
+      <div class="wrap hero-grid">
+        <div class="hero-copy floaty">
+          <div class="eyebrow">Madrid • 26 Jul 2026 to 1 Aug 2026 • Very good chaos</div>
+          <h1>Adeola,<br/>what if we did <span class="accent">Madrid + Ye</span> properly?</h1>
+          <p class="lead">
+            A little summer escape, a very good hotel, one huge concert night, and just enough unpredictability to make it memorable.
+          </p>
+          <div class="cta-row">
+            <a class="btn btn-primary" href="#trip">See the plan</a>
+            <a class="btn btn-secondary" href="#performances">Feel the energy</a>
+          </div>
+          <p class="soft-note">
+            This is a fun invitation, not a hostage negotiation. Early days, light pressure, elite vibes.
+          </p>
+        </div>
+
+        <aside class="hero-card">
+          <div class="stat">
+            <div class="stat-label">Trip window</div>
+            <div class="stat-value">26 Jul to 1 Aug 2026</div>
+          </div>
+          <div class="stat">
+            <div class="stat-label">Main event</div>
+            <div class="stat-value">YE LIVE IN MADRID<br/><span style="font-size:16px;color:var(--muted);font-weight:600;">30 Jul • Doors 7:00 PM</span></div>
+          </div>
+          <div class="stat">
+            <div class="stat-label">Hotel energy</div>
+            <div class="stat-value">Palacio de los Duques<br/><span style="font-size:16px;color:var(--muted);font-weight:600;">Junior Suite Red Level</span></div>
+          </div>
+          <div class="stat">
+            <div class="stat-label">Mood</div>
+            <div class="stat-value">Stylish, spontaneous, and slightly ridiculous in the best way</div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <section class="section" id="trip">
+      <div class="wrap">
+        <h2>The trip snapshot</h2>
+        <p class="section-intro">
+          The basic thesis is simple: Madrid in peak summer, a headline concert, luxe basecamp, good food, late nights, and enough space for it to feel fun rather than over-engineered.
+        </p>
+
+        <div class="grid">
+          <article class="card span-5">
+            <div class="kicker">Travel window</div>
+            <h3>Six days, one excellent excuse</h3>
+            <div class="meta-list">
+              <div class="meta-item">
+                <div class="meta-label">Outbound</div>
+                <div class="meta-value">Sunday, 26 July 2026</div>
+              </div>
+              <div class="meta-item">
+                <div class="meta-label">Return</div>
+                <div class="meta-value">Saturday, 1 August 2026</div>
+              </div>
+              <div class="meta-item">
+                <div class="meta-label">Headline plan</div>
+                <div class="meta-value">Explore Madrid, sleep well, dress well, then go full stadium mode on 30 July</div>
+              </div>
+            </div>
+          </article>
+
+          <article class="card span-7">
+            <div class="kicker">Why this works</div>
+            <h3>Just enough structure, plenty of room for a vibe</h3>
+            <ul class="pretty">
+              <li>There is a real anchor event, so the trip feels intentional, not random.</li>
+              <li>Madrid is warm, beautiful, and built for late dinners, long walks, and soft bragging rights.</li>
+              <li>The hotel choice already says, “we are not doing this in a dusty way.”</li>
+              <li>There’s a nice balance between concert spectacle and just enjoying each other’s company.</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="wrap grid">
+        <article class="card span-6">
+          <div class="kicker">Hotel</div>
+          <h3>Palacio de los Duques, a Gran Meliá Hotel</h3>
+          <p class="section-intro" style="margin-bottom:0; font-size:16px;">
+            Confirmed stay: <strong>29 Jul 2026 to 1 Aug 2026</strong>, 3 nights, in a <strong>Junior Suite Red Level</strong>.
+            Which is a very elegant way of saying we are not suffering.
+          </p>
+          <div class="meta-list">
+            <div class="meta-item">
+              <div class="meta-label">Approx price</div>
+              <div class="meta-value">US$2,481</div>
+            </div>
+            <div class="meta-item">
+              <div class="meta-label">Style notes</div>
+              <div class="meta-value">Classic luxury, polished interiors, central Madrid energy</div>
+            </div>
+            <div class="meta-item">
+              <div class="meta-label">Ideal use case</div>
+              <div class="meta-value">Slow mornings, outfit resets, post-concert decompression, strategic room-service decisions</div>
+            </div>
+          </div>
+        </article>
+
+        <article class="card span-6">
+          <div class="kicker">Concert night</div>
+          <h3>YE LIVE IN MADRID</h3>
+          <div class="meta-list">
+            <div class="meta-item">
+              <div class="meta-label">Date</div>
+              <div class="meta-value">Thursday, 30 July 2026</div>
+            </div>
+            <div class="meta-item">
+              <div class="meta-label">Doors</div>
+              <div class="meta-value">7:00 PM</div>
+            </div>
+            <div class="meta-item">
+              <div class="meta-label">Venue</div>
+              <div class="meta-value">Riyadh Air Metropolitano, Madrid, Spain</div>
+            </div>
+            <div class="meta-item">
+              <div class="meta-label">Expected outcome</div>
+              <div class="meta-value">One of those “okay, that was actually insane” nights</div>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="wrap">
+        <h2>Why this would be fun</h2>
+        <p class="section-intro">
+          Not in a dramatic “change our lives forever” way. More in a “this would actually be a ridiculously good memory” way.
+        </p>
+        <div class="grid">
+          <article class="card span-4">
+            <div class="kicker">01</div>
+            <h3>Good setting</h3>
+            <p class="section-intro" style="margin-bottom:0; font-size:16px;">Madrid in late July gives rooftop, glamour, and enough sun to justify excellent sunglasses decisions.</p>
+          </article>
+          <article class="card span-4">
+            <div class="kicker">02</div>
+            <h3>Good soundtrack</h3>
+            <p class="section-intro" style="margin-bottom:0; font-size:16px;">Whatever anyone says about Ye, the live catalogue is still unfairly stacked.</p>
+          </article>
+          <article class="card span-4">
+            <div class="kicker">03</div>
+            <h3>Good company</h3>
+            <p class="section-intro" style="margin-bottom:0; font-size:16px;">This part is where I casually pretend not to be making a strong point.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="performances">
+      <div class="wrap">
+        <h2>Top Ye performance energy</h2>
+        <p class="section-intro">
+          For calibration purposes only. These are the kinds of moments that explain why a Madrid stadium show is not a casual side quest.
+        </p>
+        <div class="video-grid">
+          <article class="video-card">
+            <iframe class="video-frame" src="https://www.youtube.com/embed/pZUzfyWQkEI" title="Runaway live" allowfullscreen loading="lazy"></iframe>
+            <div class="video-copy">
+              <h4>Runaway, live</h4>
+              <p>Peak theatre. Peak ego. Peak genius. Very difficult to watch this and remain neutral.</p>
+            </div>
+          </article>
+          <article class="video-card">
+            <iframe class="video-frame" src="https://www.youtube.com/embed/_ABk7TmjnVk" title="All Day BRIT Awards" allowfullscreen loading="lazy"></iframe>
+            <div class="video-copy">
+              <h4>All Day, BRIT Awards</h4>
+              <p>Unapologetically loud, chaotic, and somehow still precise. Stadium DNA all over it.</p>
+            </div>
+          </article>
+          <article class="video-card">
+            <iframe class="video-frame" src="https://www.youtube.com/embed/ajU10Xn-tDA" title="Stronger live" allowfullscreen loading="lazy"></iframe>
+            <div class="video-copy">
+              <h4>Stronger, live</h4>
+              <p>The kind of set-piece that reminds you why some artists become whole eras.</p>
+            </div>
+          </article>
+          <article class="video-card">
+            <iframe class="video-frame" src="https://www.youtube.com/embed/ea94nqA7M-U" title="Flashing Lights live" allowfullscreen loading="lazy"></iframe>
+            <div class="video-copy">
+              <h4>Flashing Lights, live</h4>
+              <p>Dark, stylish, cinematic. Basically the mood-board section but with speakers.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="wrap">
+        <h2>The controversial moments section, obviously</h2>
+        <p class="section-intro">
+          Because part of the Ye experience is the music, and part of it is the fact that cultural calm was never really his thing.
+          Keeping this tasteful, but yes, the chaos has a bibliography.
+        </p>
+        <div class="video-grid">
+          <article class="video-card">
+            <iframe class="video-frame" src="https://www.youtube.com/embed/PwTx1VuMlqo" title="Taylor Swift VMA moment" allowfullscreen loading="lazy"></iframe>
+            <div class="video-copy">
+              <h4>VMAs interruption</h4>
+              <p>The moment that became global pop-culture shorthand for “he really just did that.”</p>
+            </div>
+          </article>
+          <article class="video-card">
+            <iframe class="video-frame" src="https://www.youtube.com/embed/UJUNTcOGeSw" title="George Bush doesn't care about black people" allowfullscreen loading="lazy"></iframe>
+            <div class="video-copy">
+              <h4>Live TV blunt-force honesty</h4>
+              <p>One of those moments where celebrity, politics, media, and instinct all collided at once.</p>
+            </div>
+          </article>
+          <article class="video-card">
+            <iframe class="video-frame" src="https://www.youtube.com/embed/IeA7lvC1ego" title="TMZ slavery was a choice" allowfullscreen loading="lazy"></iframe>
+            <div class="video-copy">
+              <h4>TMZ meltdown era</h4>
+              <p>A sharp reminder that genius and controversy do not exactly keep respectful distance from each other here.</p>
+            </div>
+          </article>
+          <article class="video-card">
+            <iframe class="video-frame" src="https://www.youtube.com/embed/q604eed4ad0" title="Kanye West Hurricane performance" allowfullscreen loading="lazy"></iframe>
+            <div class="video-copy">
+              <h4>The impossible-to-ignore spectacle</h4>
+              <p>Whatever the era, he keeps finding ways to make performance feel like a headline in motion.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="wrap">
+        <div class="footer-note">
+          <strong>My official pitch:</strong> come to Madrid with me, let’s have an amazing time, see a wild show, enjoy the city properly, and collect one very unfairly cool memory together.
+          <div class="tiny">No pressure. Just a very strong suggestion dressed up as excellent planning.</div>
+        </div>
+      </div>
+    </section>
+  </main>
+</body>
+</html>
