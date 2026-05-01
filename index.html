@@ -53,16 +53,92 @@
       min-height: 100vh;
       display: grid;
       align-items: center;
-      padding: 40px 0 60px;
+      padding: 26px 0 60px;
       position: relative;
       overflow: hidden;
     }
 
     .hero-grid {
       display: grid;
-      grid-template-columns: 1.1fr 0.9fr;
+      grid-template-columns: 1.05fr 0.95fr;
       gap: 28px;
       align-items: stretch;
+    }
+
+    .hero-media {
+      grid-column: 1 / -1;
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 18px;
+      margin-bottom: 8px;
+    }
+
+    .hero-photo {
+      position: relative;
+      min-height: 260px;
+      border-radius: calc(var(--radius) + 6px);
+      overflow: hidden;
+      border: 1px solid rgba(255,255,255,0.08);
+      box-shadow: var(--shadow);
+      background-size: cover;
+      background-position: center;
+      isolation: isolate;
+    }
+
+    .hero-photo::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(0,0,0,0.06) 0%, rgba(0,0,0,0.46) 100%);
+      z-index: 0;
+    }
+
+    .hero-photo::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at top, rgba(216,179,106,0.18), transparent 38%);
+      z-index: 0;
+      mix-blend-mode: screen;
+    }
+
+    .hero-photo-copy {
+      position: absolute;
+      left: 18px;
+      right: 18px;
+      bottom: 16px;
+      z-index: 1;
+    }
+
+    .hero-photo-copy .label {
+      display: inline-block;
+      margin-bottom: 8px;
+      padding: 6px 10px;
+      border-radius: 999px;
+      background: rgba(0,0,0,0.35);
+      border: 1px solid rgba(255,255,255,0.12);
+      font-size: 11px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: #f7e9c7;
+      font-weight: 700;
+    }
+
+    .hero-photo-copy h3 {
+      margin: 0;
+      font-size: clamp(22px, 3vw, 34px);
+      line-height: 1.02;
+      letter-spacing: -0.04em;
+      text-shadow: 0 8px 22px rgba(0,0,0,0.45);
+    }
+
+    .photo-madrid {
+      background-image: url('https://upload.wikimedia.org/wikipedia/commons/8/8f/Madrid_Royal_Palace_at_Night.JPG');
+    }
+
+    .photo-ye {
+      background-image: url('https://upload.wikimedia.org/wikipedia/commons/8/81/Kanye_West_Lollapalooza_Chile_2011_2_%28cropped%29.jpg');
+      background-position: center 18%;
     }
 
     .hero-copy, .hero-card, .card, .video-card {
@@ -304,9 +380,10 @@
     }
 
     @media (max-width: 980px) {
-      .hero-grid, .video-grid { grid-template-columns: 1fr; }
+      .hero-grid, .video-grid, .hero-media { grid-template-columns: 1fr; }
       .span-4, .span-5, .span-6, .span-7, .span-8 { grid-column: span 12; }
       .hero { min-height: auto; }
+      .hero-photo { min-height: 220px; }
       h1 { max-width: 10ch; }
     }
 
@@ -325,18 +402,33 @@
   <main>
     <section class="hero">
       <div class="wrap hero-grid">
+        <div class="hero-media">
+          <div class="hero-photo photo-madrid">
+            <div class="hero-photo-copy">
+              <span class="label">Madrid</span>
+              <h3>Warm nights, elegant corners, and exactly the right amount of temptation.</h3>
+            </div>
+          </div>
+          <div class="hero-photo photo-ye">
+            <div class="hero-photo-copy">
+              <span class="label">Ye</span>
+              <h3>One stadium night with absolutely no chance of being forgettable.</h3>
+            </div>
+          </div>
+        </div>
+
         <div class="hero-copy floaty">
           <div class="eyebrow">Madrid • 26 Jul 2026 to 1 Aug 2026 • Very good chaos</div>
-          <h1>Adeola,<br/>what if we did <span class="accent">Madrid + Ye</span> properly?</h1>
+          <h1>Adeola,<br/>I think we should do <span class="accent">Madrid + Ye</span> properly.</h1>
           <p class="lead">
-            A little summer escape, a very good hotel, one huge concert night, and just enough unpredictability to make it memorable.
+            A little summer escape, a beautiful hotel, one outrageous concert night, and just enough room for the city, the music, and us to do the rest.
           </p>
           <div class="cta-row">
             <a class="btn btn-primary" href="#trip">See the plan</a>
             <a class="btn btn-secondary" href="#performances">Feel the energy</a>
           </div>
           <p class="soft-note">
-            This is a fun invitation, not a hostage negotiation. Early days, light pressure, elite vibes.
+            Consider this a smooth suggestion, not pressure. Still early, still light, just unusually good taste.
           </p>
         </div>
 
@@ -365,7 +457,7 @@
       <div class="wrap">
         <h2>The trip snapshot</h2>
         <p class="section-intro">
-          The basic thesis is simple: Madrid in peak summer, a headline concert, luxe basecamp, good food, late nights, and enough space for it to feel fun rather than over-engineered.
+          The basic thesis is simple: Madrid in peak summer, a headline concert, a seriously good hotel, late dinners, slow mornings, and enough space for the whole thing to feel effortless rather than over-planned.
         </p>
 
         <div class="grid">
@@ -390,12 +482,12 @@
 
           <article class="card span-7">
             <div class="kicker">Why this works</div>
-            <h3>Just enough structure, plenty of room for a vibe</h3>
+            <h3>Just enough structure, plenty of room for a proper vibe</h3>
             <ul class="pretty">
-              <li>There is a real anchor event, so the trip feels intentional, not random.</li>
-              <li>Madrid is warm, beautiful, and built for late dinners, long walks, and soft bragging rights.</li>
-              <li>The hotel choice already says, “we are not doing this in a dusty way.”</li>
-              <li>There’s a nice balance between concert spectacle and just enjoying each other’s company.</li>
+              <li>There’s a real anchor event, so the trip feels intentional rather than random.</li>
+              <li>Madrid is made for late dinners, long walks, soft eye contact, and a little unnecessary glamour.</li>
+              <li>The hotel choice quietly says we are doing this well, without trying too hard.</li>
+              <li>There’s a nice balance between concert spectacle and the simpler pleasure of enjoying each other properly.</li>
             </ul>
           </article>
         </div>
@@ -409,7 +501,7 @@
           <h3>Palacio de los Duques, a Gran Meliá Hotel</h3>
           <p class="section-intro" style="margin-bottom:0; font-size:16px;">
             Confirmed stay: <strong>29 Jul 2026 to 1 Aug 2026</strong>, 3 nights, in a <strong>Junior Suite Red Level</strong>.
-            Which is a very elegant way of saying we are not suffering.
+            Which is a very elegant way of saying the standards remain intact.
           </p>
           <div class="meta-list">
             <div class="meta-item">
@@ -456,13 +548,13 @@
       <div class="wrap">
         <h2>Why this would be fun</h2>
         <p class="section-intro">
-          Not in a dramatic “change our lives forever” way. More in a “this would actually be a ridiculously good memory” way.
+          Not in a dramatic “change our lives forever” way. More in a “this could become one of those memories we keep smiling about later” way.
         </p>
         <div class="grid">
           <article class="card span-4">
             <div class="kicker">01</div>
             <h3>Good setting</h3>
-            <p class="section-intro" style="margin-bottom:0; font-size:16px;">Madrid in late July gives rooftop, glamour, and enough sun to justify excellent sunglasses decisions.</p>
+            <p class="section-intro" style="margin-bottom:0; font-size:16px;">Madrid in late July gives rooftop energy, warm nights, and enough sun to justify very good outfit decisions.</p>
           </article>
           <article class="card span-4">
             <div class="kicker">02</div>
@@ -472,7 +564,7 @@
           <article class="card span-4">
             <div class="kicker">03</div>
             <h3>Good company</h3>
-            <p class="section-intro" style="margin-bottom:0; font-size:16px;">This part is where I casually pretend not to be making a strong point.</p>
+            <p class="section-intro" style="margin-bottom:0; font-size:16px;">This is the part where I pretend I am being extremely casual about a very good idea.</p>
           </article>
         </div>
       </div>
@@ -560,8 +652,8 @@
     <section class="section">
       <div class="wrap">
         <div class="footer-note">
-          <strong>My official pitch:</strong> come to Madrid with me, let’s have an amazing time, see a wild show, enjoy the city properly, and collect one very unfairly cool memory together.
-          <div class="tiny">No pressure. Just a very strong suggestion dressed up as excellent planning.</div>
+          <strong>My official pitch:</strong> come to Madrid with me, let’s have a beautiful time, see a ridiculous show, enjoy the city properly, and leave with one very unfairly good memory between us.
+          <div class="tiny">No pressure. Just a very well-dressed suggestion.</div>
         </div>
       </div>
     </section>
